@@ -64,7 +64,7 @@ Route::get('user-profile', 'HomeController@userProfile')->name('userProfile');
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 
     Route::group(['middleware' => 'auth:admin'], function () {
-        Route::get('/', 'AdminMasterController@dashboardRediect');
+        // Route::get('/', 'AdminMasterController@dashboardRediect');
 
         Route::get('dashboard', 'AdminMasterController@adminDashboard')->name('dashboard');
         Route::match(['get', 'post'], 'profile', 'AdminMasterController@adminProfile')->name('adminProfile');
