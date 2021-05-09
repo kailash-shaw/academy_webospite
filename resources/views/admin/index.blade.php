@@ -31,7 +31,7 @@ Dashboard
                 <div class="row">
                     <div class="col-7">
                         {{-- <strong>Total</strong> --}}
-                        <h5>Number of Groups</h5>
+                        <h5>Number of Course</h5>
                     </div>
                     <div class="col-5 text-right">
                         <h2 class="text-danger">{{$data['groupMaster']}}</h2>
@@ -51,7 +51,7 @@ Dashboard
                 <div class="row">
                     <div class="col-7">
                         {{-- <strong>Total</strong> --}}
-                        <h5>Number of Topics</h5>
+                        <h5>Number of Student</h5>
                     </div>
                     <div class="col-5 text-right">
                         <h2 class="text-danger">{{$data['topicMaster']}}</h2>
@@ -66,26 +66,25 @@ Dashboard
             </div>
         </div>
     </div>
-    <div class="col-xl-3 col-md-6">
+    {{-- <div class="col-xl-3 col-md-6">
         <div class="card card-outline-primary mb-4">
             <div class="card-body">
                 <div class="row">
                     <div class="col-7">
-                        {{-- <strong>Total</strong> --}}
                         <h5>Number of Activities</h5>
                     </div>
                     <div class="col-5 text-right">
                         <h2 class="text-danger">{{$data['activityMaster']}}</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small  stretched-link" href="">View
-                    Details</a>
-                <div class="small "><i class="fas fa-angle-right"></i></div>
-            </div>
-        </div>
-    </div>
+</div>
+</div>
+</div>
+<div class="card-footer d-flex align-items-center justify-content-between">
+    <a class="small  stretched-link" href="">View
+        Details</a>
+    <div class="small "><i class="fas fa-angle-right"></i></div>
+</div>
+</div>
+</div> --}}
 
 </div>
 
