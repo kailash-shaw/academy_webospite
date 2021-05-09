@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Skill;
+use App\Testimonial;
+
 use Illuminate\Http\Request;
 
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
-use DB;
+use Illuminate\Support\Str;
 
-class SkillController extends Controller
+
+
+class TestimonialController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -19,38 +22,51 @@ class SkillController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax() && $request->input('ajaxData') == 1) {
-            $data = DB::table('skills')
-                ->select(['id', 'skill_name']);
+            $data = Testimonial::where('status', '!=', 2);
+            // ->orderBy('gm1.name', 'asc');
+            // dd($data->get()->toArray());
+
             $order = $request->input('order');
 
             if (is_null($order)) {
-                $data->orderByRaw('case when skill_name is null then 1 else 0 end, skill_name asc');
+                $data->orderByRaw('id desc');
             }
-
-            //->get()->toArray();
-            // dd($data);
-            //                $data->orderBy('banners.id', 'desc');
-
             return DataTables::of($data)
                 /*:- add new column -:*/
-
                 ->addColumn('action', function ($data) {
                     $action_buttion = '<div class="text-nowrap btn-action text-center"><a data-toggle="tooltip" data-placement="top"
-                            title="Edit" href="' . route('admin.skill.edit', encodeC($data->id)) . '" class="btn btn-xs btn-default text-primary"><i class="fa fa-edit "></i></a> '
+                            title="Edit" href="' . route('admin.testimonial.edit', encodeC($data->id)) . '" class="btn btn-xs btn-default text-primary"><i class="fa fa-edit "></i></a> '
                         . ' <a data-toggle="tooltip" data-placement="top"
-                            title="Delete" data-href="' . route('admin.skill.destroy', encodeC($data->id)) . '" class="btn btn-xs btn-default text-danger" href="javascript:;" onclick="destroyCategory(this)" ><i class="fa fa-trash "></i></a></div>';
+                            title="Delete" data-href="' . route('admin.testimonial.destroy', encodeC($data->id)) . '" class="btn btn-xs btn-default text-danger" href="javascript:;" onclick="destroyCategory(this)" ><i class="fa fa-trash "></i></a></div>';
 
                     return $action_buttion;
                 })
 
-                ->rawColumns(['action'])
+                ->editColumn('description', function ($data) {
+                    return $data->description ?  Str::limit(html_entity_decode($data->description), 50, '...') : '';
+                })
+
+                /*:- edit column -:*/
+                ->editColumn('status', function ($data) {
+                    $status = $data->status == '1' ? 'Active' : 'Inactive';
+                    $status_color = $data->status == '1' ? 'text-center text-success' : 'text-center text-danger';
+
+                    return  ' <p class="' . $status_color . '">' . $status . '</p>';
+                })
+                ->rawColumns(['action', 'status', 'description'])
+
+                /*:- add new html column -:*/
+                ->filterColumn('status', function ($query, $keyword) {
+                    $query->whereRaw("if(status = '1' , 'Active' , IF(status = '0', 'Inactive', null) ) like ?", ["%$keyword%"]);
+                })
 
                 ->addIndexColumn()
                 ->make(true);
         }
 
-        return view('admin.skill.list');
+        return view('admin.testimonial.list');
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -59,7 +75,8 @@ class SkillController extends Controller
      */
     public function create()
     {
-        return view('admin.skill.skill');
+
+        return view('admin.testimonial.testimonial');
     }
 
     /**
@@ -73,22 +90,23 @@ class SkillController extends Controller
         # validation
         $this->customValidation($request);
         $data = $request->except('_token');
-        Skill::create($data);
+        $data['description'] = htmlentities($data['description']);
+        Testimonial::create($data);
         $request->session()->flash('notify', [
             'title' => 'Data created successfully.',
             'message' => '',
             'type' => 'info'
         ]);
-        return redirect()->route('admin.skill.index');
+        return redirect()->route('admin.testimonial.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Skill $Skill
+     * @param  \App\Testimonial  $Testimonial
      * @return \Illuminate\Http\Response
      */
-    public function show(Request $request, $id)
+    public function show(Testimonial $testimonial)
     {
         //
     }
@@ -96,24 +114,26 @@ class SkillController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Skill $Skill
+     * @param  \App\Testimonial  $Testimonial
      * @return \Illuminate\Http\Response
      */
     public function edit(Request $request, $id)
     {
+
         $id = decodeC($id);
+        $data = Testimonial::findOrFail($id);
+        if (!is_null($data)) {
+            $data->description = html_entity_decode($data->description);
+        }
 
-        $data = Skill::findOrFail($id);
-
-
-        return view('admin.skill.skill', compact('data'));
+        return view('admin.testimonial.testimonial', compact('data'));
     }
 
     /**
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Skill $Skill
+     * @param  \App\Testimonial  $Testimonial
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -123,33 +143,28 @@ class SkillController extends Controller
         #validation
         $this->customValidation($request, $id);
         $form_inputs = $request->except('_token', '_method');
-
-        //  $form_inputs['description'] = htmlentities($form_inputs['description']);
-        $update_data = Skill::where('id', $id)->update($form_inputs);
+        $form_inputs['description'] = htmlentities($form_inputs['description']);
+        $update_data = Testimonial::where('id', $id)->update($form_inputs);
 
         $request->session()->flash('notify', [
             'title' => 'Data updated successfully.',
             'message' => '',
             'type' => 'success'
         ]);
-        return redirect()->route('admin.skill.index');
+        return redirect()->route('admin.testimonial.index');
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Skill $Skill
+     * @param  \App\Testimonial  $Testimonial
      * @return \Illuminate\Http\Response
      */
     public function destroy(Request $request, $id)
     {
-
-        //dd($request->all(), $id);
-
-        $id = decodeC($id);
-
-        $delete_data = Skill::findOrFail($id);
-        $delete_data->delete();
+        $delete_data = Testimonial::findOrFail(decodeC($id));
+        $delete_data->status = '2';
+        $delete_data->update();
 
         $request->session()->flash('notify', [
             'title' => 'Data deleted successfully.',
@@ -170,10 +185,12 @@ class SkillController extends Controller
     {
 
         $rules = [
-            'skill_name' => 'required'
+            'title' => 'required',
+            'status' => 'required',
         ];
         $message = [
-            'skill_name.required' => 'A skill name is required'
+            // 'title.required' => 'A group master name is required',
+            // 'status.required' => 'A group master status is required',
         ];
 
         Validator::make($request->all(), $rules, $message)->validate();

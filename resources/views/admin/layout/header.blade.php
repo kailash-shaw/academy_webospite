@@ -1,9 +1,14 @@
 <nav class="sb-topnav navbar navbar-expand navbar-light bg-light">
     <a class="navbar-brand" href="{{url('/')}}">
-        <!-- {{env('APP_NAME')}} --><img src="{{asset('assets')}}/img/logo-admin-white.png"
-            style="max-height:40px"></a><button class="btn btn-link btn-sm order-1 order-lg-0" id="sidebarToggle"
-        href="#"><i class="fas fa-bars"></i></button>
+        <!-- {{env('APP_NAME')}} -->
+
+
+        <img src="{{asset('assets')}}/img/logo-admin-white.png" style="max-height:40px">
+    </a>
+    <button class="btn btn-link btn-sm order-1 order-lg-0" id="sidebarToggle" href="#">
+        <i class="fas fa-bars"></i></button>
     <!-- Navbar Search-->
+    <h3> Canadian Secondary Academy </h3>
     <form class="d-none d-md-inline-block form-inline ml-auto mr-0 mr-md-3 my-2 my-md-0">
         <div class="input-group">
             @if (!is_null(Auth::guard('admin')->user()->last_signedin_date))

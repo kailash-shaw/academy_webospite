@@ -12,7 +12,7 @@ use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
 use DB;
 
-class LoginController extends Controller
+class AuthController extends Controller
 {
 
     public function register(Request $request)
@@ -70,10 +70,10 @@ class LoginController extends Controller
                 $adminDaster = User::find($id);
                 $adminDaster->last_signedin_date =  Carbon::now();
                 $adminDaster->update();
-                if (Auth::user()->hasRole('seeker')) {
-                    return redirect()->route('seeker.dashboard');
-                } else if (Auth::user()->hasRole('employer')) {
-                    return redirect()->route('employer.dashboard');
+                if (Auth::user()->hasRole('parent')) {
+                    return redirect()->route('parent.dashboard');
+                } else if (Auth::user()->hasRole('student')) {
+                    return redirect()->route('student.dashboard');
                 }
             } else {
                 $request->session()->flash('alert-danger', 'You have entered invalid email or password.');

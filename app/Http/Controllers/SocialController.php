@@ -47,10 +47,10 @@ class SocialController extends Controller
         if ($users) {
             $users           =   User::where(['email' => $userSocial->getEmail()])->update(['last_signedin_date' => $last_signedin_date]);
             Auth::login($users);
-            if (Auth::user()->hasRole('seeker')) {
-                return redirect()->route('seeker.dashboard');
-            } else if (Auth::user()->hasRole('employer')) {
-                return redirect()->route('employer.dashboard');
+            if (Auth::user()->hasRole('parent')) {
+                return redirect()->route('parent.dashboard');
+            } else if (Auth::user()->hasRole('student')) {
+                return redirect()->route('student.dashboard');
             }
         } else {
 
@@ -90,7 +90,7 @@ class SocialController extends Controller
             Auth::loginUsingId($user->id);
 
             //assign role for user
-            if ($user_type == 'seeker') {
+            if ($user_type == 'parent') {
                 $user->assignRole(1);
             } else {
                 $user->assignRole(2);
@@ -99,10 +99,10 @@ class SocialController extends Controller
             //remove user type from session
             $request->session()->forget('roleAssign');
 
-            if (Auth::user()->hasRole('seeker')) {
-                return redirect()->route('seeker.dashboard');
-            } else if (Auth::user()->hasRole('employer')) {
-                return redirect()->route('employer.dashboard');
+            if (Auth::user()->hasRole('parent')) {
+                return redirect()->route('parent.dashboard');
+            } else if (Auth::user()->hasRole('student')) {
+                return redirect()->route('student.dashboard');
             }
         } else {
             return redirect()->route('register');

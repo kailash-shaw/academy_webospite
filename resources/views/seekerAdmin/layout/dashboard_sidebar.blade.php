@@ -17,17 +17,17 @@
                   <div class="dashboard-nav-inner">
 
                       <ul data-submenu-title="Start">
-                          <li class=" {{ mainMenuActive('seeker/dashboard') }}"><a
-                                  href="{{ route('seeker.dashboard') }}"><i class="icon-material-outline-dashboard"></i>
+                          <li class=" {{ mainMenuActive('parent/dashboard') }}"><a
+                                  href="{{ route('parent.dashboard') }}"><i class="icon-material-outline-dashboard"></i>
                                   Dashboard</a></li>
                           <li><a href="dashboard-messages.html"><i class="icon-material-outline-question-answer"></i>
                                   Messages <span class="nav-tag">2</span></a></li>
-                          <li class=" {{ mainMenuActive('seeker/my-jobs') }}"><a href="{{ route('seeker.myJobs') }}"><i
+                          <li class=" {{ mainMenuActive('parent/my-jobs') }}"><a href="{{ route('parent.myJobs') }}"><i
                                       class="icon-material-outline-star-border"></i>
                                   My Jobs</a></li>
 
-                          <li class=" {{ mainMenuActive('seeker/bookmark') }}"><a
-                                  href="{{ route('seeker.bookmarkJobsList') }}"><i
+                          <li class=" {{ mainMenuActive('parent/bookmark') }}"><a
+                                  href="{{ route('parent.bookmarkJobsList') }}"><i
                                       class="icon-material-outline-star-border"></i>
                                   Bookmarks</a></li>
 
@@ -58,14 +58,14 @@
                       </ul>
 
                       <ul data-submenu-title="Account">
-                          <li class="{{ mainMenuActive('seeker/profile-setting') }}">
-                              <a href="{{ route('seeker.profileSetting') }}"><i
+                          <li class="{{ mainMenuActive('parent/profile-setting') }}">
+                              <a href="{{ route('parent.profileSetting') }}"><i
                                       class="icon-material-outline-settings"></i>
                                   Profile Settings
                               </a>
                           </li>
-                          {{-- <li class="{{ mainMenuActive('seeker/account-setting') }}">
-                          <a href="{{ route('seeker.accountSetting') }}"><i class="icon-material-outline-settings"></i>
+                          {{-- <li class="{{ mainMenuActive('parent/account-setting') }}">
+                          <a href="{{ route('parent.accountSetting') }}"><i class="icon-material-outline-settings"></i>
                               Account Settings
                           </a>
                           </li> --}}

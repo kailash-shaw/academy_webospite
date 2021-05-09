@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateContractTypesTable extends Migration
+class CreateTestimonialsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,12 @@ class CreateContractTypesTable extends Migration
      */
     public function up()
     {
-        Schema::create('contract_types', function (Blueprint $table) {
+        Schema::create('testimonials', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 150)->nullable();
+            $table->string('title', 191);
+            $table->text('desc')->nullable();
+            $table->boolean('is_feature')->default(0);
+            $table->boolean('status')->default(0);
             $table->timestamps();
         });
     }
@@ -27,6 +30,6 @@ class CreateContractTypesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('contract_types');
+        Schema::dropIfExists('testimonials');
     }
 }

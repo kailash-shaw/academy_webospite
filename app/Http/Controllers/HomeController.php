@@ -25,8 +25,8 @@ class HomeController extends Controller
 {
     public function index()
     {
-        dd('Comming Soon...');
-        // return view('frontend.home');
+        // dd('Comming Soon...');
+        return view('frontend.home');
     }
 
     public function blogList(Request $request)

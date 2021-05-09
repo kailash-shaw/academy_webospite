@@ -3,8 +3,8 @@ Route::get('/', 'HomeController@index');
 
 
 Route::group(['middleware' => ['guest']], function () {
-    Route::match(['get', 'post'], 'login', 'LoginController@login')->name('login');
-    Route::match(['get', 'post'], 'register', 'LoginController@register')->name('register');
+    Route::match(['get', 'post'], 'login', 'AuthController@login')->name('login');
+    Route::match(['get', 'post'], 'register', 'AuthController@register')->name('register');
 });
 
 
@@ -14,39 +14,7 @@ Route::get('login/{provider}/callback', 'SocialController@Callback');
 
 Route::post('social-role-assignr', 'SocialController@socialRoleAssign')->name('socialRoleAssign');
 
-Route::get('logout', 'LoginController@logout')->name('logout');
-
-Route::get('blog', 'HomeController@blogList');
-Route::get('blog-detail/{id}', 'HomeController@blogDetail')->name('blogDetail');
-
-
-
-Route::get('jobs', 'HomeController@jobList')->name('jobList');
-Route::get('job-detail/{id}', 'HomeController@jobDetail');
-
-
-
-
-Route::group(['middleware' => ['role:seeker|role:employer']], function () {
-
-    Route::post('apply-job/{id}', 'HomeController@applyJob')->name('applyJob');
-
-    Route::get('remove-my-job/{id}', 'HomeController@removeMyJob');
-
-    Route::get('bookmark-add-remove/{id}', 'BookmarkController@show');
-
-    Route::get('add-to-cart/{id}', 'CartController@show');
-    Route::get('cart-list', 'CartController@index');
-
-
-
-    Route::get('payment-confirmation', 'PaymentController@create')->name('paymentConfirmation');
-
-    Route::get('payment-order', 'PaymentController@store');
-
-
-    Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
-});
+Route::get('logout', 'AuthController@logout')->name('logout');
 
 
 
@@ -54,10 +22,12 @@ Route::group(['middleware' => ['role:seeker|role:employer']], function () {
 Route::get('contact', 'HomeController@contactUs');
 Route::post('contact-post', 'HomeController@contactPost')->name('contactPost');
 
-Route::get('user-interface', 'HomeController@userInterface')->name('userInterface');
+// Route::get('user-interface', 'HomeController@userInterface')->name('userInterface');
 
-Route::get('user-dashboard', 'HomeController@userDashboard')->name('userDashboard');
-Route::get('user-profile', 'HomeController@userProfile')->name('userProfile');
+// Route::get('user-dashboard', 'HomeController@userDashboard')->name('userDashboard');
+// Route::get('user-profile', 'HomeController@userProfile')->name('userProfile');
+
+
 
 
 /***:- Admin section -:***/
@@ -71,13 +41,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 
         Route::resource('content-manager', 'ContentManagerController');
 
-        Route::resource('skill', 'SkillController');
-        Route::resource('keyword', 'KeywordController');
+        Route::resource('testimonial', 'TestimonialController');
+
+        Route::resource('parent', 'ParentController');
 
         Route::resource('category', 'CategoryController');
-        Route::resource('tag', 'TagController');
-        Route::resource('blog', 'BlogController');
-        Route::resource('job', 'JobController');
 
         Route::resource('faq', 'FaqController');
 
@@ -105,33 +73,54 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 
 
 
-/***:- SeekerController section -:***/
-Route::group(['prefix' => 'seeker', 'as' => 'seeker.'], function () {
+/***:- ParentController section -:***/
+Route::group(['prefix' => 'parent', 'as' => 'parent.'], function () {
     Route::group(['middleware' => 'role:seeker'], function () {
-        Route::get('/', 'SeekerController@index');
+        Route::get('/', 'ParentController@index');
 
-        Route::get('dashboard', 'SeekerController@dashboard')->name('dashboard');
+        Route::get('dashboard', 'ParentController@dashboard')->name('dashboard');
 
-        Route::match(['get', 'post'], 'my-jobs', 'SeekerController@myJobs')->name('myJobs');
+        Route::match(['get', 'post'], 'my-jobs', 'ParentController@myJobs')->name('myJobs');
 
-        Route::match(['get', 'post'], 'profile-setting', 'SeekerController@profileSetting')->name('profileSetting');
-        Route::match(['get', 'post'], 'account-setting', 'SeekerController@accountSetting')->name('accountSetting');
+        Route::match(['get', 'post'], 'profile-setting', 'ParentController@profileSetting')->name('profileSetting');
+        Route::match(['get', 'post'], 'account-setting', 'ParentController@accountSetting')->name('accountSetting');
 
-        Route::get('delete-attachment/{id}', 'SeekerController@deleteAttachment')->name('deleteAttachment');
+        Route::get('delete-attachment/{id}', 'ParentController@deleteAttachment')->name('deleteAttachment');
 
         Route::get('bookmark-jobs-list', 'BookmarkController@index')->name('bookmarkJobsList');
     });
 });
 
 /***:- Employer section -:***/
-Route::group(['prefix' => 'employer', 'as' => 'employer.'], function () {
-    Route::group(['middleware' => 'role:employer'], function () {
-        Route::get('/', 'EmployerController@index');
-        Route::get('dashboard', 'EmployerController@dashboard')->name('dashboard');
-        Route::get('setting', 'EmployerController@setting')->name('setting');
-    });
-});
+// Route::group(['prefix' => 'student', 'as' => 'student.'], function () {
+//     Route::group(['middleware' => 'role:employer'], function () {
+//         Route::get('/', 'StudentController@index');
+//         Route::get('dashboard', 'EmployerController@dashboard')->name('dashboard');
+//         Route::get('setting', 'EmployerController@setting')->name('setting');
+//     });
+// });
 
+/**:- Common section for Parent and Student -:***/
+Route::group(['middleware' => ['role:parent|role:student']], function () {
+
+    Route::post('apply-job/{id}', 'HomeController@applyJob')->name('applyJob');
+
+    Route::get('remove-my-job/{id}', 'HomeController@removeMyJob');
+
+    Route::get('bookmark-add-remove/{id}', 'BookmarkController@show');
+
+    Route::get('add-to-cart/{id}', 'CartController@show');
+    Route::get('cart-list', 'CartController@index');
+
+
+
+    Route::get('payment-confirmation', 'PaymentController@create')->name('paymentConfirmation');
+
+    Route::get('payment-order', 'PaymentController@store');
+
+
+    Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
+});
 
 
 

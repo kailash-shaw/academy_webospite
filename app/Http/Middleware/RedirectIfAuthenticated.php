@@ -24,18 +24,18 @@ class RedirectIfAuthenticated
 
         /*if ($guard == "admin" && Auth::guard($guard)->check()) {
             return redirect()->route('admin.dashboard');
-        } else if (Auth::user()->hasRole('seeker')) {
-            return redirect()->route('seeker.dashboard');
-        } else if (Auth::user()->hasRole('employer')) {
-            return redirect()->route('employer.dashboard');
+        } else if (Auth::user()->hasRole('parent')) {
+            return redirect()->route('parent.dashboard');
+        } else if (Auth::user()->hasRole('student')) {
+            return redirect()->route('student.dashboard');
         }*/
 
         if (Auth::guard($guard)->check()) {
 
-            if (Auth::user()->hasRole('seeker')) {
-                return redirect()->route('seeker.dashboard');
-            } else if (Auth::user()->hasRole('employer')) {
-                return redirect()->route('employer.dashboard');
+            if (Auth::user()->hasRole('parent')) {
+                return redirect()->route('parent.dashboard');
+            } else if (Auth::user()->hasRole('student')) {
+                return redirect()->route('student.dashboard');
             }
             //   return redirect()->route('/');
         }

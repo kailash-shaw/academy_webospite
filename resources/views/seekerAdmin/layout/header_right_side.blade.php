@@ -201,14 +201,14 @@
 
                      <li>
                          <a
-                             href="{{Auth::user()->hasRole('seeker')?route('seeker.dashboard'):route('employer.dashboard')}}">
+                             href="{{Auth::user()->hasRole('parent')?route('parent.dashboard'):route('student.dashboard')}}">
                              <i class="icon-material-outline-dashboard"></i>
                              Dashboard
                          </a>
                      </li>
                      <li>
                          <a
-                             href="{{Auth::user()->hasRole('seeker')?route('seeker.profileSetting'):route('employer.setting')}}">
+                             href="{{Auth::user()->hasRole('parent')?route('parent.profileSetting'):route('student.setting')}}">
                              <i class="icon-material-outline-settings"></i>
                              Settings
                          </a>

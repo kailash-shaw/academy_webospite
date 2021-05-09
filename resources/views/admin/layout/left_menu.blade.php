@@ -53,37 +53,27 @@
                         </div>
                     </nav>
                 </div>
-
  --}}
+
                 <div class="sb-sidenav-menu-heading">Master Menu</div>
 
-                <a class="nav-link {{ mainMenuActive('admin/skill') }}" href="{{route('admin.skill.index')}}">
+                <a class="nav-link {{ mainMenuActive('admin/testimonial') }}"
+                    href="{{route('admin.testimonial.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
-                    Skill Manager
+                    Testimonial Manager
                 </a>
-                <a class="nav-link {{ mainMenuActive('admin/keyword') }}" href="{{route('admin.keyword.index')}}">
+                <a class="nav-link {{ mainMenuActive('admin/parent') }}" href="{{route('admin.parent.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
-                    Keyword Manager
+                    Parent Manager
                 </a>
+
                 <a class="nav-link {{ mainMenuActive('admin/category') }}" href="{{route('admin.category.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
-                    Category Manager
+                    Course Category
                 </a>
-                <a class="nav-link {{ mainMenuActive('admin/tag') }}" href="{{route('admin.tag.index')}}">
-                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
-                    Tag Manager
-                </a>
-                <div class="sb-sidenav-menu-heading">Organize and Manage</div>
 
+                <div class="sb-sidenav-menu-heading">CMS Management</div>
 
-                <a class="nav-link {{ mainMenuActive('admin/blog') }}" href="{{route('admin.blog.index')}}">
-                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
-                    Blog Manager
-                </a>
-                <a class="nav-link {{ mainMenuActive('admin/job') }}" href="{{route('admin.job.index')}}">
-                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
-                    Job Manager
-                </a>
                 <a class="nav-link {{ mainMenuActive('admin/faq') }}" href="{{route('admin.faq.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
                     FAQ Manager

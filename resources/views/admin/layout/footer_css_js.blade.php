@@ -17,3 +17,36 @@
 
 
  <script src="{{url('/')}}/dist/assets/plugins/bootstrap-notify/bootstrap-notify.min.js"></script>
+ <script>
+     $( document ).ready( function () {
+         setTimeout( () => {
+             $( '[data-toggle="tooltip"]' ).tooltip();
+         }, 2000 );
+     } );
+
+
+     function AutoGeneratePassword() {
+         var length = 8,
+             charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+             retVal = "";
+         for ( var i = 0, n = charset.length; i < length; ++i ) {
+             retVal += charset.charAt( Math.floor( Math.random() * n ) );
+         }
+         return retVal;
+     }
+     $( function () {
+         $( '#pwdToggle' ).on( 'click', function () {
+             if ( $( '#pwd' ).attr( 'type' ) == 'password' ) {
+                 $( '#pwd' ).attr( 'type', 'text' );
+                 $( this ).find( '.fa' ).addClass( 'fa-eye-slash' ).removeClass( 'fa-eye' );
+             } else {
+                 $( '#pwd' ).attr( 'type', 'password' );
+                 $( this ).find( '.fa' ).addClass( 'fa-eye' ).removeClass( 'fa-eye-slash' );
+             }
+         } );
+         $( '#autoPWD' ).on( 'click', function () {
+             $( '#pwd' ).val( AutoGeneratePassword() );
+         } );
+     } );
+
+ </script>
