@@ -32,7 +32,7 @@
             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
 
                 <a class="dropdown-item" href="{{route('admin.adminChangePassword')}}">Change Password</a>
-                <a class="dropdown-item" href="{{route('admin.adminProfile')}}">Profile Setting</a>
+                {{-- <a class="dropdown-item" href="{{route('admin.adminProfile')}}">Profile Setting</a> --}}
                 <div class="dropdown-divider"></div>
                 <a class="dropdown-item" href="{{route('admin.adminLogout')}}">Logout</a>
             </div>
