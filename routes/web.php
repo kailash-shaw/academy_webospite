@@ -1,10 +1,23 @@
 <?php
+
+
 Route::get('/', 'HomeController@index');
+Route::get('home', 'HomeController@index')->name('home');
+Route::get('home', 'HomeController@index')->name('home');
+Route::get('dashboard', 'HomeController@dashboard')->name('dashboard');
+Route::get('course-list', 'HomeController@courseList')->name('courseList');
+Route::get('course-details', 'HomeController@courseDetails')->name('courseDetails');
+Route::get('course-register', 'HomeController@courseRegister')->name('courseRegister');
+Route::get('course-added', 'HomeController@courseAdded')->name('courseAdded');
+Route::get('course-summery', 'HomeController@courseSummery')->name('courseSummery');
+Route::get('payment', 'HomeController@payment')->name('payment');
+
 
 
 Route::group(['middleware' => ['guest']], function () {
     Route::match(['get', 'post'], 'login', 'AuthController@login')->name('login');
-    Route::match(['get', 'post'], 'register', 'AuthController@register')->name('register');
+    Route::match(['get', 'post'], 'signup', 'AuthController@register')->name('register');
+    Route::match(['get', 'post'], 'create-account', 'AuthController@createAccount')->name('createAccount');
 });
 
 

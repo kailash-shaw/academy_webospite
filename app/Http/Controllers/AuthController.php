@@ -36,7 +36,30 @@ class AuthController extends Controller
         }
 
         // $request->session()->put('roleAssign', 1);
-        return view('frontend.register');
+        return view('csa.register2');
+    }
+    public function createAccount(Request $request)
+    {
+        if ($request->isMethod('post')) {
+            $this->registerValidation($request);
+            $user_data = $request->except('_token', 'cpassword', 'user_type');
+            $user_type = $request->input('user_type');
+
+            $user_data['password'] = bcrypt($user_data['password']);
+            $user_data['status'] = 1;
+            $user = User::create($user_data);
+            //freelancer means job seeker
+            if ($user_type == 'seeker') {
+                $user->assignRole(1);
+            } else {
+                $user->assignRole(2);
+            }
+            $request->session()->flash('alert-success', 'Your registration is successfully. You can login now.');
+            return redirect()->route('login');
+        }
+
+        // $request->session()->put('roleAssign', 1);
+        return view('csa.register1');
     }
 
     public function registerValidation($request, $id = '')
@@ -80,7 +103,7 @@ class AuthController extends Controller
                 return redirect('login')->withInput();
             }
         }
-        return view('frontend.login');
+        return view('csa.login');
     }
 
     public function loginValidation($request)

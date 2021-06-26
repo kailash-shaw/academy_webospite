@@ -25,8 +25,35 @@ class HomeController extends Controller
 {
     public function index()
     {
-        dd('Comming Soon...');
-        // return view('frontend.home');
+        return view('csa.home');
+    }
+    public function dashboard()
+    {
+        return view('csa.dashboard');
+    }
+    public function courseList()
+    {
+        return view('csa.courses-list');
+    }
+    public function courseDetails()
+    {
+        return view('csa.course-details');
+    }
+    public function courseRegister()
+    {
+        return view('csa.course-register');
+    }
+    public function courseAdded()
+    {
+        return view('csa.course-added');
+    }
+    public function courseSummery()
+    {
+        return view('csa.course-summary');
+    }
+    public function payment()
+    {
+        return view('csa.payment');
     }
 
     public function blogList(Request $request)
@@ -186,6 +213,7 @@ class HomeController extends Controller
     {
         return view('frontend.contact_us');
     }
+
     public function contactPost(Request $request)
     {
         $form_inputs = $request->except('_token', '_method');
@@ -193,6 +221,7 @@ class HomeController extends Controller
         $request->session()->flash('contact_us', 'Thank you for given your feedback. We will contact you soon.');
         return back();
     }
+
     public function userInterface(Request $request)
     {
         return view('frontend.user_interface');
