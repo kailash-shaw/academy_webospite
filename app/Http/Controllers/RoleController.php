@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Category;
+
 use Illuminate\Http\Request;
 
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
 use DB;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
-class CategoryController extends Controller
+class RoleController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -19,12 +21,12 @@ class CategoryController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax() && $request->input('ajaxData') == 1) {
-            $data = DB::table('categories')
-                ->select(['id', 'category_name']);
+            $data = DB::table('roles')
+                ->select(['id', 'name']);
             $order = $request->input('order');
 
             if (is_null($order)) {
-                $data->orderByRaw('case when category_name is null then 1 else 0 end, category_name asc');
+                $data->orderByRaw('case when name is null then 1 else 0 end, name asc');
             }
 
             //->get()->toArray();
@@ -36,9 +38,9 @@ class CategoryController extends Controller
 
                 ->addColumn('action', function ($data) {
                     $action_buttion = '<div class="text-nowrap btn-action text-center"><a data-toggle="tooltip" data-placement="top"
-                            title="Edit" href="' . route('admin.category.edit', encodeC($data->id)) . '" class="btn btn-xs btn-default text-primary"><i class="fa fa-edit "></i></a> '
+                            title="Edit" href="' . route('admin.role.edit', encodeC($data->id)) . '" class="btn btn-xs btn-default text-primary"><i class="fa fa-edit "></i></a> '
                         . ' <a data-toggle="tooltip" data-placement="top"
-                            title="Delete" data-href="' . route('admin.category.destroy', encodeC($data->id)) . '" class="btn btn-xs btn-default text-danger" href="javascript:;" onclick="destroyCategory(this)" ><i class="fa fa-trash "></i></a></div>';
+                            title="Delete" data-href="' . route('admin.role.destroy', encodeC($data->id)) . '" class="btn btn-xs btn-default text-danger" href="javascript:;" onclick="destroyCategory(this)" ><i class="fa fa-trash "></i></a></div>';
 
                     return $action_buttion;
                 })
@@ -49,7 +51,7 @@ class CategoryController extends Controller
                 ->make(true);
         }
 
-        return view('admin.category.list');
+        return view('admin.acl.role.list');
     }
 
     /**
@@ -59,7 +61,14 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        return view('admin.category.category');
+
+        $data['permissionList'] = [];
+        $permission = Permission::select('id', 'name')->orderBy('name')->get();
+        if (count($permission) > 0) {
+            $data['permissionList'] = $permission->pluck('name', 'id')->toArray();
+        }
+        // dd($data);
+        return view('admin.acl.role.role', $data);
     }
 
     /**
@@ -70,16 +79,24 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
+        // dd($request->all());
         # validation
         $this->customValidation($request);
         $data = $request->except('_token');
-        Category::create($data);
+        $data['guard_name'] = 'web';
+
+        $role = Role::create($data);
         $request->session()->flash('notify', [
             'title' => 'Data created successfully.',
             'message' => '',
             'type' => 'info'
         ]);
-        return redirect()->route('admin.category.index');
+        if ($request->has('permissionList')) {
+
+            $role->syncPermissions($request->input('permissionList'));
+        }
+
+        return redirect()->route('admin.role.index');
     }
 
     /**
@@ -103,10 +120,28 @@ class CategoryController extends Controller
     {
         $id = decodeC($id);
 
-        $data = Category::findOrFail($id);
+        $data = [];
+        $role = Role::findOrFail($id);
+
+        $assingPerm = [];
+        $permissionsList = DB::table('role_has_permissions')->where('role_id', $role->id)
+            ->select('permission_id')->get();
+        // dd($permissionsList, $role->id);
+        if (count($permissionsList) > 0) {
+            $assingPerm = $permissionsList->pluck('permission_id')->toArray();
+        }
+
+        $data['assingPerm'] = $assingPerm;
+
+        $data['permissionList'] = [];
+        $permission = Permission::select('id', 'name')->orderBy('name')->get();
+        if (count($permission) > 0) {
+            $data['permissionList'] = $permission->pluck('name', 'id')->toArray();
+        }
+        $data['role'] = $role;
 
 
-        return view('admin.category.category', compact('data'));
+        return view('admin.acl.role.role', $data);
     }
 
     /**
@@ -118,21 +153,32 @@ class CategoryController extends Controller
      */
     public function update(Request $request, $id)
     {
+
+        // dd($request->all());
         $id = decodeC($id);
 
         #validation
         $this->customValidation($request, $id);
-        $form_inputs = $request->except('_token', '_method');
+        $form_inputs = $request->except('_token', '_method', 'permissionList');
 
-        //  $form_inputs['description'] = htmlentities($form_inputs['description']);
-        $update_data = Category::where('id', $id)->update($form_inputs);
+
+
+        $role = Role::find($id);
+        $role->name = $request->input('name');
+        $role->save();
+
+        if ($request->has('permissionList')) {
+            // dd($role);
+            $role->syncPermissions($request->input('permissionList'));
+        }
+
 
         $request->session()->flash('notify', [
             'title' => 'Data updated successfully.',
             'message' => '',
             'type' => 'success'
         ]);
-        return redirect()->route('admin.category.index');
+        return redirect()->route('admin.role.index');
     }
 
     /**
@@ -148,7 +194,7 @@ class CategoryController extends Controller
 
         $id = decodeC($id);
 
-        $delete_data = Category::findOrFail($id);
+        $delete_data = Role::findOrFail($id);
         $delete_data->delete();
 
         $request->session()->flash('notify', [
@@ -170,10 +216,10 @@ class CategoryController extends Controller
     {
 
         $rules = [
-            'category_name' => 'required'
+            'name' => 'required'
         ];
         $message = [
-            'category_name.required' => 'A category name is required'
+            'name.required' => 'Please enter the user role name.'
         ];
 
         Validator::make($request->all(), $rules, $message)->validate();

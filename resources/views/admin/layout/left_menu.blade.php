@@ -66,10 +66,27 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
                     Parent Manager
                 </a>
+                <div class="sb-sidenav-menu-heading">Course Management</div>
 
-                <a class="nav-link {{ mainMenuActive('admin/category') }}" href="{{route('admin.category.index')}}">
+                <a class="nav-link {{ mainMenuActive('admin/course-category') }}"
+                    href="{{route('admin.course-category.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
                     Course Category
+                </a>
+                <a class="nav-link {{ mainMenuActive('admin/course-type') }}"
+                    href="{{route('admin.course-type.index')}}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
+                    Course Type
+                </a>
+                <div class="sb-sidenav-menu-heading">ACL</div>
+                <a class="nav-link {{ mainMenuActive('admin/user-role') }}" href="{{route('admin.role.index')}}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
+                    User Role
+                </a>
+                <a class="nav-link {{ mainMenuActive('admin/user-permission') }}"
+                    href="{{route('admin.permission.index')}}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
+                    User Permission
                 </a>
 
                 <div class="sb-sidenav-menu-heading">CMS Management</div>

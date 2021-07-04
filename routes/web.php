@@ -3,7 +3,6 @@
 
 Route::get('/', 'HomeController@index');
 Route::get('home', 'HomeController@index')->name('home');
-Route::get('home', 'HomeController@index')->name('home');
 Route::get('dashboard', 'HomeController@dashboard')->name('dashboard');
 Route::get('course-list', 'HomeController@courseList')->name('courseList');
 Route::get('course-details', 'HomeController@courseDetails')->name('courseDetails');
@@ -58,7 +57,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 
         Route::resource('parent', 'ParentController');
 
-        Route::resource('category', 'CategoryController');
+        Route::resource('course-category', 'CourseCategoryController');
+        Route::resource('course-type', 'CourseTypeController');
+
+        Route::resource('role', 'RoleController');
+        Route::resource('permission', 'PermissionController');
 
         Route::resource('faq', 'FaqController');
 

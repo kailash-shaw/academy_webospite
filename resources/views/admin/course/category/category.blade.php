@@ -6,12 +6,12 @@
 @endsection
 
 @section('page_title')
-Category Manager
+Course Category Manager
 @endsection
 
 @section('page_heading')
 <h3 class="mt-2">
-    Category Manager
+    Course Category Manager
 </h3>
 {{-- <ol class="breadcrumb mb-4">
     <li class="breadcrumb-item active">Dashboard</li>
@@ -48,12 +48,12 @@ Category Manager
 
 
             @if(isset($data))
-            {!! Form::model($data, ['route' => ['admin.category.update',
+            {!! Form::model($data, ['route' => ['admin.course-category.update',
             encodeC($data->id)],'method'=>'post','enctype'=>'multipart/form-data']) !!}
             @method('PUT')
             @else
             {!! Form::open(['route'
-            =>['admin.category.store'],'method'=>'post','enctype'=>'multipart/form-data'])
+            =>['admin.course-category.store'],'method'=>'post','enctype'=>'multipart/form-data'])
             !!}
             @endif
 
@@ -86,7 +86,7 @@ Category Manager
                         <i class="fa fa-lg fa-save "></i>
                         Save
                     </button>
-                    <a href="{{route( 'admin.category.index')}}" class="btn btn-info ">
+                    <a href="{{route( 'admin.course-category.index')}}" class="btn btn-info ">
                         <i class="fa fa-lg  fa-arrow-alt-circle-left"></i>
                         Back
                     </a>

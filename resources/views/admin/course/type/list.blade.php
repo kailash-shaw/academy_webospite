@@ -6,7 +6,7 @@
 @endsection
 
 @section('page_title')
-Category Manager
+Course Type Manager
 @endsection
 
 @section('page_heading')
@@ -14,11 +14,11 @@ Category Manager
 <div class="row">
     <div class="col-8 col-sm-9 list-heading">
         <h3 class="mt-2">
-            Category Manager
+            Course Type Manager
         </h3>
     </div>
     <div class="col-4 col-sm-3 text-right"><a data-toggle="tooltip" data-placement="right" title="Add"
-            href="{{route('admin.category.create')}}" class="btn btn-outline-dark mt-3">
+            href="{{route('admin.course-type.create')}}" class="btn btn-outline-dark mt-3">
             <i class="fa fa-lg fa-plus-circle "></i> Add
         </a>
     </div>
@@ -37,7 +37,7 @@ Category Manager
                 <thead>
                     <tr>
                         <th width="10px">SL</th>
-                        <th class="text-nowrap">Category Name</th>
+                        <th class="text-nowrap">Type Name</th>
                         <th width="80px" class="text-nowrap dt-action text-center">Action</th>
                     </tr>
                 </thead>
@@ -61,9 +61,9 @@ Category Manager
     //     });
     // });
 
-    $(function () {
+    $( function () {
 
-        $('#activityMaster').DataTable({
+        $( '#activityMaster' ).DataTable( {
             processing: true,
             serverSide: true,
             language: {
@@ -71,10 +71,10 @@ Category Manager
                 "zeroRecords": "No matching records found."
             },
             ajax: {
-                url: '{{route("admin.category.index")}}?ajaxData=1',
+                url: '{{route("admin.course-type.index")}}?ajaxData=1',
                 method: 'get',
                 headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    'X-CSRF-TOKEN': $( 'meta[name="csrf-token"]' ).attr( 'content' )
                 }
             },
             "pageLength": 25,
@@ -82,19 +82,19 @@ Category Manager
                 // [0, 'desc'],
 
             ],
-            "columnDefs": [{
+            "columnDefs": [ {
                 'orderable': false,
-                'targets': [0, 1]
-            }],
-            columns: [{
+                'targets': [ 0, 1 ]
+            } ],
+            columns: [ {
                     data: 'DT_RowIndex',
                     name: 'id',
                     // orderable: false,
                     searchable: false
                 },
                 {
-                    data: 'category_name',
-                    name: 'category_name'
+                    data: 'type_name',
+                    name: 'type_name'
                 },
                 {
                     data: 'action',
@@ -105,37 +105,37 @@ Category Manager
 
             ],
             fnDrawCallback: function () {
-                if ($(this).find('.dataTables_empty').length == 1) {
-                    $('th').hide();
-                    $('#activityMaster_info').hide();
-                    $('#activityMaster_paginate').hide();
-                    $('.dataTables_empty').css({
+                if ( $( this ).find( '.dataTables_empty' ).length == 1 ) {
+                    $( 'th' ).hide();
+                    $( '#activityMaster_info' ).hide();
+                    $( '#activityMaster_paginate' ).hide();
+                    $( '.dataTables_empty' ).css( {
                         "border-top": "1px solid #111"
-                    });
+                    } );
 
                 } else {
-                    $('th').show();
-                    $('#activityMaster_info').show();
-                    $('#activityMaster_paginate').show();
+                    $( 'th' ).show();
+                    $( '#activityMaster_info' ).show();
+                    $( '#activityMaster_paginate' ).show();
                 }
             }
-        });
-    });
+        } );
+    } );
 
 
 
-    function destroyCategory(id) {
+    function destroyCategory( id ) {
 
-        const delete_url = $(id).data('href');
-        const swalWithBootstrapButtons = Swal.mixin({
+        const delete_url = $( id ).data( 'href' );
+        const swalWithBootstrapButtons = Swal.mixin( {
             customClass: {
                 confirmButton: 'btn btn-primary m-r-5',
                 cancelButton: 'btn btn-info'
             },
             buttonsStyling: true
-        });
+        } );
 
-        swalWithBootstrapButtons.fire({
+        swalWithBootstrapButtons.fire( {
             title: 'Are you sure?',
             text: "You won't be able to revert this!",
             type: 'warning',
@@ -149,19 +149,19 @@ Category Manager
             backdrop: `rgb(240 242 255 / 70%)`,
             confirmButtonColor: '#2a41e8',
             cancelButtonColor: '#17a2b8',
-        }).then((result) => {
-            if (result.value) {
-                const csrf_token = $('meta[name="csrf-token"]').attr('content');
-                $.ajax({
+        } ).then( ( result ) => {
+            if ( result.value ) {
+                const csrf_token = $( 'meta[name="csrf-token"]' ).attr( 'content' );
+                $.ajax( {
                     type: 'DELETE',
                     url: delete_url,
                     cache: false,
                     headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        'X-CSRF-TOKEN': $( 'meta[name="csrf-token"]' ).attr( 'content' )
                     },
-                    success: (data) => {
-                        console.log(data);
-                        if (data.status == 1) {
+                    success: ( data ) => {
+                        console.log( data );
+                        if ( data.status == 1 ) {
                             swalWithBootstrapButtons.fire(
                                 'Deleted!',
                                 `You've successfully deleted the activity.`,
@@ -176,7 +176,7 @@ Category Manager
                             )
                         }
                     }
-                })
+                } )
             } else if (
                 /* Read more about handling dismissals below */
                 result.dismiss === Swal.DismissReason.cancel
@@ -187,44 +187,15 @@ Category Manager
                 //     'error'
                 // )
             }
-        })
+        } )
 
 
     };
 
 
     function refreshDataTable() {
-        $('#activityMaster').DataTable().ajax.reload();
+        $( '#activityMaster' ).DataTable().ajax.reload();
     }
-
-    function updateOrder(id) {
-
-        const order_id = $(id).val();
-        const old_order = $(id).data('ordering');
-
-        if (order_id.length > 0) {
-            const ordering_url = $(id).data('href');
-            $.ajax({
-                type: 'get',
-                url: ordering_url,
-                data: {
-                    order_num: order_id
-                },
-                cache: false,
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: (data) => {
-                    refreshDataTable();
-                }
-            })
-        } else {
-            $(id).val(old_order);
-            $(id).focus();
-            return false;
-        }
-
-    };
 
 </script>
 @endpush
