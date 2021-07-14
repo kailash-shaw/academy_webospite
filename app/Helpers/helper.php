@@ -236,6 +236,8 @@ function ordinal($number)
     else
         return $number . $ends[$number % 10];
 }
+
+
 function ordinalSuffix($n)
 {
     return $n . date('S', mktime(1, 1, 1, 1, ((($n >= 10) + ($n >= 20) + ($n == 0)) * 10 + $n % 10)));

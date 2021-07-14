@@ -59,6 +59,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 
         Route::resource('course-category', 'CourseCategoryController');
         Route::resource('course-type', 'CourseTypeController');
+        Route::resource('course-detail', 'CourseDetailController');
 
         Route::resource('role', 'RoleController');
         Route::resource('permission', 'PermissionController');

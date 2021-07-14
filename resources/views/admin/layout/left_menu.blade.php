@@ -78,6 +78,11 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
                     Course Type
                 </a>
+                <a class="nav-link {{ mainMenuActive('admin/course-detail') }}"
+                    href="{{route('admin.course-detail.index')}}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
+                    Course Details
+                </a>
                 <div class="sb-sidenav-menu-heading">ACL</div>
                 <a class="nav-link {{ mainMenuActive('admin/user-role') }}" href="{{route('admin.role.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
