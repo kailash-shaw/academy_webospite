@@ -88,7 +88,7 @@ User Role Manager
 
 
 
-                        @foreach ($roleList as $key=>$val)
+                        @foreach ($permissionList as $key=>$val)
                         <li class="list-group-item">
                             <input id="{{ $key }}" value="{{ $key }}" @if (isset($assingPerm))
                                 {{ in_array($key,$assingPerm)?'checked':'' }} @endif type="checkbox" class=" m-b-5"
