@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Country;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,47 +19,57 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         if ($request->isMethod('post')) {
+
+            $user_type = '';
+            if ($request->has('user_type')) {
+                $user_type = decodeC($request->input('user_type'));
+                if ($user_type === 'user' || $user_type === 'parent') {
+                    //
+                } else {
+                    $request->session()->flash('type', 'danger');
+                    $request->session()->flash('msg', 'Wrong user type found.');
+                    return back()->withInput();
+                }
+            } else {
+                $request->session()->flash('type', 'danger');
+                $request->session()->flash('msg', 'User type not found');
+                return back()->withInput();
+            }
             $this->registerValidation($request);
             $user_data = $request->except('_token', 'cpassword', 'user_type');
-            $user_type = $request->input('user_type');
 
             $user_data['password'] = bcrypt($user_data['password']);
+            $user_data['helpful'] = $request->has('helpful') ? 1 : 0;
             $user_data['status'] = 1;
+
             $user = User::create($user_data);
-            //freelancer means job seeker
-            if ($user_type == 'seeker') {
+
+            if ($user_type == 'parent') {
                 $user->assignRole(1);
             } else {
                 $user->assignRole(2);
             }
-            $request->session()->flash('alert-success', 'Your registration is successfully. You can login now.');
+            $request->session()->flash('msg', 'Your registration is successfully. You can login now.');
+            $request->session()->flash('type', 'success');
             return redirect()->route('login');
-        }
+        } else {
+            $data = [];
+            $data['country'] = Country::select('id', 'name')->get();
+            if ($request->is('student-signup')) {
+                $data['url'] = route('studentSignup');
+                $data['user_type'] = encodeC('student');
+            } else {
+                $data['url'] = route('parentSignup');
+                $data['user_type'] = encodeC('parent');
+            }
 
-        // $request->session()->put('roleAssign', 1);
-        return view('csa.register2');
+
+            return view('csa.register2', $data);
+        }
     }
+
     public function createAccount(Request $request)
     {
-        if ($request->isMethod('post')) {
-            $this->registerValidation($request);
-            $user_data = $request->except('_token', 'cpassword', 'user_type');
-            $user_type = $request->input('user_type');
-
-            $user_data['password'] = bcrypt($user_data['password']);
-            $user_data['status'] = 1;
-            $user = User::create($user_data);
-            //freelancer means job seeker
-            if ($user_type == 'seeker') {
-                $user->assignRole(1);
-            } else {
-                $user->assignRole(2);
-            }
-            $request->session()->flash('alert-success', 'Your registration is successfully. You can login now.');
-            return redirect()->route('login');
-        }
-
-        // $request->session()->put('roleAssign', 1);
         return view('csa.register1');
     }
 
@@ -67,13 +78,12 @@ class AuthController extends Controller
 
         $rules = [
             'first_name' => ['required', 'string', 'min:1', 'max:10'],
-            // 'last_name' => ['string', 'min:1', 'max:10'],
+            'last_name' => ['string', 'min:1', 'max:10'],
             'email' => ['required', 'email', Rule::unique('users')->ignore($id)],
-            'password' => 'required|min:6',
-            'cpassword' => 'required|same:password'
+            'password' => 'required|min:8'
         ];
         $message = [
-            'cpassword.same' => 'The confirm passowrd not match with the password',
+            //'cpassword.same' => 'The confirm passowrd not match with the password',
         ];
 
         Validator::make($request->all(), $rules, $message)->validate();
@@ -93,6 +103,7 @@ class AuthController extends Controller
                 $adminDaster = User::find($id);
                 $adminDaster->last_signedin_date =  Carbon::now();
                 $adminDaster->update();
+                //dd(Auth::user()->getRoleNames(), Auth::user()->getAllPermissions());
                 if (Auth::user()->hasRole('parent')) {
                     return redirect()->route('parent.dashboard');
                 } else if (Auth::user()->hasRole('student')) {
@@ -114,6 +125,16 @@ class AuthController extends Controller
         ];
         $message = [];
         Validator::make($request->all(), $rules, $message)->validate();
+    }
+
+
+
+    public function forgotPassword(Request $request)
+    {
+        if ($request->isMethod('post')) {
+            dd($request->all());
+        }
+        return view('csa.forgot_password');
     }
 
     public function logout(Request $request)

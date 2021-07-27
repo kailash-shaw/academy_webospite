@@ -42,7 +42,7 @@
                 </div>
             </div>
             <div class="log-in">
-                <button class="login-btn">Login</button>
+                <button class="login-btn" onclick="location.href = '{{ route('login') }}';">Login</button>
             </div>
         </div>
     </div>

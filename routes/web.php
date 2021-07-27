@@ -15,8 +15,10 @@ Route::get('payment', 'HomeController@payment')->name('payment');
 
 Route::group(['middleware' => ['guest']], function () {
     Route::match(['get', 'post'], 'login', 'AuthController@login')->name('login');
-    Route::match(['get', 'post'], 'signup', 'AuthController@register')->name('register');
+    Route::match(['get', 'post'], 'student-signup', 'AuthController@register')->name('studentSignup');
+    Route::match(['get', 'post'], 'parent-signup', 'AuthController@register')->name('parentSignup');
     Route::match(['get', 'post'], 'create-account', 'AuthController@createAccount')->name('createAccount');
+    Route::match(['get', 'post'], 'forgot-password', 'AuthController@forgotPassword')->name('forgotPassword');
 });
 
 
@@ -90,37 +92,42 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 
 
 
-/***:- ParentController section -:***/
+/***:- Parent section -:***/
 Route::group(['prefix' => 'parent', 'as' => 'parent.'], function () {
-    Route::group(['middleware' => 'role:seeker'], function () {
+    Route::group(['middleware' => 'role:parent'], function () {
         Route::get('/', 'ParentController@index');
 
         Route::get('dashboard', 'ParentController@dashboard')->name('dashboard');
 
-        Route::match(['get', 'post'], 'my-jobs', 'ParentController@myJobs')->name('myJobs');
+        // Route::match(['get', 'post'], 'my-jobs', 'ParentController@myJobs')->name('myJobs');
 
         Route::match(['get', 'post'], 'profile-setting', 'ParentController@profileSetting')->name('profileSetting');
         Route::match(['get', 'post'], 'account-setting', 'ParentController@accountSetting')->name('accountSetting');
 
-        Route::get('delete-attachment/{id}', 'ParentController@deleteAttachment')->name('deleteAttachment');
+        // Route::get('delete-attachment/{id}', 'ParentController@deleteAttachment')->name('deleteAttachment');
 
-        Route::get('bookmark-jobs-list', 'BookmarkController@index')->name('bookmarkJobsList');
+        // Route::get('bookmark-jobs-list', 'BookmarkController@index')->name('bookmarkJobsList');
     });
 });
 
-/***:- Employer section -:***/
-// Route::group(['prefix' => 'student', 'as' => 'student.'], function () {
-//     Route::group(['middleware' => 'role:employer'], function () {
-//         Route::get('/', 'StudentController@index');
-//         Route::get('dashboard', 'EmployerController@dashboard')->name('dashboard');
-//         Route::get('setting', 'EmployerController@setting')->name('setting');
-//     });
-// });
+/***:- Student section -:***/
+Route::group(['prefix' => 'student', 'as' => 'student.'], function () {
+    Route::group(['middleware' => 'role:student'], function () {
+        Route::get('/', 'StudentController@index');
+        Route::get('dashboard', 'StudentController@dashboard')->name('dashboard');
+        Route::get('setting', 'StudentController@setting')->name('setting');
+    });
+});
 
 /**:- Common section for Parent and Student -:***/
 Route::group(['middleware' => ['role:parent|role:student']], function () {
 
-    Route::post('apply-job/{id}', 'HomeController@applyJob')->name('applyJob');
+    // Route::get('/', 'StudentController@index');
+
+    // Route::get('dashboard', 'StudentController@dashboard')->name('dashboard');
+
+
+    /*Route::post('apply-job/{id}', 'HomeController@applyJob')->name('applyJob');
 
     Route::get('remove-my-job/{id}', 'HomeController@removeMyJob');
 
@@ -136,7 +143,7 @@ Route::group(['middleware' => ['role:parent|role:student']], function () {
     Route::get('payment-order', 'PaymentController@store');
 
 
-    Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
+    Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');*/
 });
 
 

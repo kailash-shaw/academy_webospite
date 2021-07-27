@@ -96,7 +96,7 @@ class ParentController extends Controller
             $data['password'] = Hash::make($data['password']);
         }
 
-
+        //dd($data);
         $user = User::create($data);
         $user->assignRole(1);
         $request->session()->flash('notify', [
@@ -211,6 +211,7 @@ class ParentController extends Controller
 
     public function dashboard(Request $request)
     {
+        dd('welcome to parent dashboard');
         return view('seekerAdmin.seeker_dashboard');
     }
 

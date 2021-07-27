@@ -6,99 +6,80 @@
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Register2</title>
-    <link rel="stylesheet" type="text/css" href="{{ asset('csa') }}/css/styles.css" />
-    <link rel="stylesheet" href="{{ asset('csa') }}/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="{{ asset('csa') }}/css/font-awesome.min.css" />
-    <script type="text/javascript" src="{{ asset('csa') }}/js/jquery.min.js"></script>
-    <script type="text/javascript" src="{{ asset('csa') }}/js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="{{ asset('csa') }}/js/slick.js"></script>
+    @include('csa.layout.cssJS')
 </head>
 
 <body class="ragister-2-page">
     <div class="wrapper">
-        <header class="header">
-            <div class="container">
-                <div class="left-logo-section"><a href="#"><img src="{{ asset('csa') }}/images/logo.png" alt="" /></a>
-                </div>
-                <div class="mid-menu">
-                    <div class="topnav" id="myTopnav">
-                        <a href="javascript:void(0);" class="icon" onclick="myFunction()"><img class="menu"
-                                src="{{ asset('csa') }}/images/menu.png" alt="" /></a>
-                        <div class="mobile-menu">
-                            <ul class="menu">
-                                <li class="item active"><a href="#">Course</a></li>
-                                <li class="item"><a href="#">Students</a></li>
-                                <li class="item"><a href="#">Parents</a></li>
-                                <li class="item"><a href="#">Resources</a></li>
-                                <li class="item"><a href="#">contact</a></li>
-                                <li class="login"><a href="#">Login</a></li>
-                                <li class="signin"><a href="#">Signin</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <script>
-                        function myFunction() {
-                            var x = document.getElementById( "myTopnav" );
-                            if ( x.className === "topnav" ) {
-                                x.className += " responsive";
-                            } else {
-                                x.className = "topnav";
-                            }
-                        }
-
-                    </script>
-                </div>
-                <div class="right-cart">
-                    <div class="my-cart">
-                        <button type="button" class="btn btn-primary" data-toggle="collapse"
-                            data-target="#cart-box"><img src="{{ asset('csa') }}/images/cart-icon.jpg"
-                                alt="" /></button>
-                        <div id="cart-box" class="collapse">
-                            <button type="button" class="btn btn-primary" data-toggle="collapse"
-                                data-target="#cart-box"><i class="fa  fa-times" aria-hidden="true"></i></button>
-                            <div class="modal-body"></div>
-                        </div>
-                    </div>
-                    <div class="log-in">
-                        <button class="login-btn">Login</button>
-                    </div>
-                </div>
-            </div>
-        </header>
+        @include('csa.layout.header')
 
         <section class="signup-body">
             <div class="container">
                 <div class="col-sm-4 body-form">
                     <h1 class="title">Get Started with CSA</h1>
-                    <form action="/action_page.php" class="signup-form">
+
+                    @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+
+                    @elseif(Session::has('msg'))
+                    <div class="alert alert-{{ Session::has('type')?Session::get('type'):'' }}">
+                        {{ Session::get('msg') }}
+                    </div>
+                    @endif
+
+                    <form action="{{ $url }}" class="signup-form" method="post">
+                        @csrf
+                        {!! Form::hidden('user_type', $user_type, []) !!}
+
                         <div class="form-group">
-                            <input type="user-name" required="" class="form-control" placeholder="Email/Usename">
+                            <input type="text" name="first_name" value="{{ old('first_name') }}" required=""
+                                class="form-control" placeholder="First Name">
+                            @error('first_name')
+                            <span class="text-danger">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div class="form-group">
-                            <input type="password" required="" class="form-control" placeholder="Password">
+                            <input type="text" name="last_name" value="{{ old('last_name') }}" required=""
+                                class="form-control" placeholder="Last name">
+                            @error('last_name')
+                            <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" value="{{ old('email') }}" required="" class="form-control"
+                                placeholder="Email">
+                            @error('email')
+                            <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <div class="form-group">
+                            <input type="password" name="password" value="{{ old('password') }}" required=""
+                                class="form-control" placeholder="Password">
                             <label>Please choose a password that is at least 8 characters </label>
+
+                            @error('password')
+                            <span class="text-danger">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div class="form-group">
-                            <select name="country" id="country">
-                                <option>I live In</option>
-                                <option value="AF">Afghanistan</option>
-                                <option value="AX">Aland Islands</option>
-                                <option value="AL">Albania</option>
-                                <option value="DZ">Algeria</option>
-                                <option value="AS">American Samoa</option>
-                                <option value="AD">Andorra</option>
-                                <option value="AO">Angola</option>
-                                <option value="AI">Anguilla</option>
-                                <option value="AQ">Antarctica</option>
-                                <option value="AG">Antigua and Barbuda</option>
-                                <option value="AR">Argentina</option>
-                                <option value="AM">Armenia</option>
+                            <select name="country_id" id="country" {{ old('country_id') }}>
+                                <option value='0'>I live In</option>
+                                @foreach ($country as $item)
+                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                @endforeach
                             </select>
 
                         </div>
                         <div class="checkbox-container">
                             <label class="checkbox-label" for="helpful">
-                                <input type="checkbox" id="helpful" name="helpful" value="helpful">
+                                {{-- <input type="checkbox" id="helpful" name="helpful" value="1"> --}}
+                                {!! Form::checkbox('helpful', 1, false, ['id'=>'helpful']) !!}
                                 <span class="checkbox-custom"></span></label>
                             <div class="input-title">Send me helpful news and account information </div>
                         </div>
